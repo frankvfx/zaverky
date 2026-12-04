@@ -1,0 +1,29 @@
+{
+  "name": "zaverky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extrakce a analýza účetních závěrek českých firem (fáze 1: CLI)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "extract": "tsx src/cli/extract.ts",
+    "validate": "tsx src/cli/validate.ts",
+    "golden": "tsx src/cli/golden.ts",
+    "eval": "tsx src/cli/eval.ts",
+    "tabulka": "tsx src/cli/tabulka.ts",
+    "naklady": "tsx src/cli/naklady.ts",
+    "fetch": "tsx src/cli/fetch.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

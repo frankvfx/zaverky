@@ -1,0 +1,139 @@
+/* Franks design system — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #ffffff; /* Pozadí stránky a tabulek. Výchozí plocha všeho. */
+  --paper-sunken: #f5f5f3; /* Hlavička tabulky, panel filtrů, řádek součtů. Jediná další plocha – žádné karty se stíny. */
+  --ink: #111111; /* Veškerý text a čísla. Na paper i paper-sunken v obou tématech (min. 14:1). */
+  --ink-muted: #4f4f4f; /* Záhlaví sloupců, popisky polí, sekundární údaje. Na paper, paper-sunken, row-hover i row-selected ≥ 6,6:1. */
+  --ink-subtle: #666666; /* Nápověda pod polem, prázdné hodnoty (–), časové razítko. Ne pro čísla. ≥ 4,7:1 na všech plochách. */
+  --rule: #dcdcd8; /* Vlasová čára mezi řádky tabulky a oddíly. Dekorativní – nikdy jako jediný okraj ovládacího prvku. */
+  --rule-strong: #111111; /* Čára pod záhlavím tabulky a nad řádkem součtu (účetní konvence); dvojitá čára pod konečnou částkou. */
+  --control-border: #8a8a8a; /* Okraj vstupních polí a sekundárních tlačítek. ≥ 3,4:1 proti paper v obou tématech. */
+  --row-hover: #f2f4f7; /* Řádek tabulky pod kurzorem. */
+  --row-selected: #e6ecfa; /* Vybraný / zaškrtnutý řádek tabulky. */
+  --action: #1d4ed8; /* Jediná akcentová barva: odkazy, primární tlačítko, fokus. Nic dekorativního. Text na paper 6,7:1 (light) / 8,4:1 (dark). */
+  --on-action: #ffffff; /* Text na ploše action (primární tlačítko). */
+  --focus-ring: var(--action); /* Klávesnicový fokus: 2px obrys v barvě action s mezerou 2px. */
+  --negative: #b42318; /* Záporné částky, faktury po splatnosti, chyby validace. Vždy doplněno textem nebo znaménkem −, nikdy jen barvou. */
+  --negative-soft: #fdecea; /* Podklad chybového hlášení; text na něm je negative (5,7:1 / 7,1:1). */
+  --positive: #157030; /* Stav Zaplaceno. Ne pro kladná čísla – kladné číslo je normální, má barvu ink. */
+  --positive-soft: #e7f4eb; /* Podklad potvrzení; text na něm je positive (5,5:1 / 7,4:1). */
+  --warning: #8a5a00; /* Stav Blíží se splatnost (do 7 dní). */
+  --warning-soft: #fdf3d7; /* Podklad upozornění; text na něm je warning (5,4:1 / 7,3:1). */
+}
+[data-theme="dark"] {
+  --paper: #141414;
+  --paper-sunken: #1b1b1b;
+  --ink: #ececec;
+  --ink-muted: #b0b0b0;
+  --ink-subtle: #949494;
+  --rule: #303030;
+  --rule-strong: #ececec;
+  --control-border: #6e6e6e;
+  --row-hover: #1f2228;
+  --row-selected: #1c2947;
+  --action: #8aaeff;
+  --on-action: #0b1630;
+  --focus-ring: var(--action);
+  --negative: #ff8f85;
+  --negative-soft: #3a1916;
+  --positive: #6bcf8a;
+  --positive-soft: #13301d;
+  --warning: #e2b14a;
+  --warning-soft: #33280d;
+}
+:root {
+  --space-1: 4px; /* Mezera mezi ikonou a textem, mezi popiskem a polem. */
+  --space-2: 8px; /* Vodorovné odsazení buňky tabulky, mezera mezi tlačítky. */
+  --space-3: 12px; /* Odsazení panelu filtrů, mezera mezi poli formuláře. */
+  --space-4: 16px; /* Okraj obsahu stránky, mezera mezi oddíly. */
+  --space-6: 24px; /* Mezera mezi velkými bloky (tabulka – rekapitulace). */
+  --space-8: 32px; /* Maximum. Větší mezery v provozní aplikaci nepoužíváme. */
+  --radius-0: 0; /* Tabulky, panely, oddíly. Výchozí stav: hranaté. */
+  --radius-sm: 2px; /* Tlačítka, vstupní pole, štítky stavu. */
+  --radius-md: 4px; /* Hlášení (chyba, potvrzení), vyskakovací nabídky. */
+  --row-compact: 28px; /* Výška řádku tabulky – výchozí pro seznamy dokladů. */
+  --row-comfortable: 36px; /* Volitelná hustota pro dotykové obrazovky. Uživatel si ji přepíná sám. */
+  --control-height: 32px; /* Výška tlačítek a vstupních polí. */
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --text-title: 600 20px/28px var(--font-sans); /* Název obrazovky. Jeden na stránku. */
+  --text-heading: 600 15px/22px var(--font-sans); /* Nadpis oddílu uvnitř obrazovky. */
+  --text-body: 400 14px/20px var(--font-sans); /* Běžný text, formuláře. */
+  --text-cell: 400 13px/20px var(--font-sans); /* Buňky tabulky. S font-variant-numeric: tabular-nums. */
+  --text-label: 500 12px/16px var(--font-sans); /* Záhlaví sloupců a popisky polí, v barvě ink-muted. Bez verzálek. */
+  --text-caption: 400 12px/16px var(--font-sans); /* Nápověda, počty, poznámky pod tabulkou. */
+  --text-amount: 400 13px/20px var(--font-sans); /* Částka v buňce: tabular-nums, zarovnání vpravo, vždy 2 desetinná místa. */
+  --text-amount-total: 600 13px/20px var(--font-sans); /* Řádek součtu v tabulce. */
+  --text-amount-due: 600 20px/28px var(--font-sans); /* Celkem k úhradě v detailu faktury. Jediné velké číslo na obrazovce. */
+  --text-code: 400 13px/20px var(--font-mono); /* Čísla dokladů, VS, IBAN – kde záleží na každém znaku. */
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.cell {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.amount {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.amount-total {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.amount-due {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
