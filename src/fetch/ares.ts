@@ -1,4 +1,4 @@
-import { politeGet } from "./http.ts";
+import { politeGet } from "./http";
 
 /** Jen údaje potřebné pro analýzu (bez údajů o fyzických osobách). */
 export interface AresSubject {

@@ -3,7 +3,7 @@
  * a minulé období roku N−1. Rok bez vlastní závěrky se doplní z minulého
  * období následující závěrky (označeno jako odvozené).
  */
-import type { DocumentMeta, ExtractionRecord, Status } from "../schema/types.ts";
+import type { DocumentMeta, ExtractionRecord, Status } from "../schema/types";
 
 export interface YearColumn {
   year: number;

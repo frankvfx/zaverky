@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LINES, LINE_BY_CODE } from "../src/schema/radky.ts";
-import { EXTRACTION_JSON_SCHEMA } from "../src/schema/json-schema.ts";
+import { LINES, LINE_BY_CODE } from "../src/schema/radky";
+import { EXTRACTION_JSON_SCHEMA } from "../src/schema/json-schema";
 
 test("kódy jsou unikátní a rodiče existují", () => {
   assert.equal(new Set(LINES.map((l) => l.code)).size, LINES.length);

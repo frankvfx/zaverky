@@ -2,8 +2,8 @@
  * Základní ukazatele (krok 6). Když vstup chybí, ukazatel je null (zobrazí
  * se „–“), nikdy 0.
  */
-import { C } from "../schema/radky.ts";
-import type { YearColumn } from "./years.ts";
+import { C } from "../schema/radky";
+import type { YearColumn } from "./years";
 
 export interface IndicatorDef {
   id: string;

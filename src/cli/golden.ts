@@ -4,9 +4,9 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { goldenTemplate } from "../report/golden.ts";
-import { dirs, readRecord, recordPath } from "../lib/store.ts";
-import { parseArgs, die } from "./args.ts";
+import { goldenTemplate } from "../report/golden";
+import { dirs, readRecord, recordPath } from "../lib/store";
+import { parseArgs, die } from "./args";
 
 const { positional, flags } = parseArgs();
 const [ico, yearS] = positional;

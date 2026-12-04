@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { EXTRACTION_JSON_SCHEMA } from "../schema/json-schema.ts";
-import type { ExtractionOutput } from "../schema/types.ts";
-import { costOf, type UsageRecord } from "../lib/cost.ts";
+import { EXTRACTION_JSON_SCHEMA } from "../schema/json-schema";
+import type { ExtractionOutput } from "../schema/types";
+import { costOf, type UsageRecord } from "../lib/cost";
 
 export interface ClaudeCallResult {
   output: ExtractionOutput | null;

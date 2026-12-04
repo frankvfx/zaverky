@@ -2,9 +2,9 @@
  * Automatické účetní kontroly (krok 3). Čistý TypeScript, žádný model.
  * Kontroly nic neopravují: jen hlásí. Tolerance ±2 jednotky dokumentu.
  */
-import { LINES, LINE_BY_CODE, childrenOf, C } from "../schema/radky.ts";
-import { UNIT_MULTIPLIER, type CheckIssue, type DocumentMeta, type NormRow } from "../schema/types.ts";
-import { fmtInt } from "../lib/format.ts";
+import { LINES, LINE_BY_CODE, childrenOf, C } from "../schema/radky";
+import { UNIT_MULTIPLIER, type CheckIssue, type DocumentMeta, type NormRow } from "../schema/types";
+import { fmtInt } from "../lib/format";
 
 type Period = "bezne" | "minule";
 type Field = "current" | "previous" | "current_gross" | "current_adj";

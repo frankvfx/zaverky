@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sampleOutput, setRow } from "./fixtures.ts";
-import { normalize } from "../src/extract/normalize.ts";
-import { runChecks } from "../src/validate/checks.ts";
+import { sampleOutput, setRow } from "./fixtures";
+import { normalize } from "../src/extract/normalize";
+import { runChecks } from "../src/validate/checks";
 
 const check = (o = sampleOutput()) => {
   const n = normalize(o);

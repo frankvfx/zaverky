@@ -4,10 +4,10 @@
  * Zbývá: Sbírka listin na or.justice.cz. Podle zadání se struktura stránek
  * nejdřív prozkoumá na HTML jedné firmy; URL se neodhadují.
  */
-import { aresSubject } from "../fetch/ares.ts";
-import { loadEnv } from "../lib/store.ts";
-import { fmtDate } from "../lib/format.ts";
-import { parseArgs, die } from "./args.ts";
+import { aresSubject } from "../fetch/ares";
+import { loadEnv } from "../lib/store";
+import { fmtDate } from "../lib/format";
+import { parseArgs, die } from "./args";
 
 loadEnv();
 const { positional } = parseArgs();

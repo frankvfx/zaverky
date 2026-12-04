@@ -1,4 +1,4 @@
-import { ALL_CODES } from "./radky.ts";
+import { ALL_CODES } from "./radky";
 
 /**
  * JSON schéma pro strukturovaný výstup Clauda (output_config.format).

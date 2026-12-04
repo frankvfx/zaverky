@@ -5,9 +5,9 @@
  * Sloupce: kod;oznaceni;nazev;jednotka;bezne;minule;strana;zkontrolovano
  * Prázdná buňka = řádek v dokumentu není vyplněný.
  */
-import { LINES, LINE_BY_CODE } from "../schema/radky.ts";
-import { UNIT_MULTIPLIER, type ExtractionRecord, type Unit } from "../schema/types.ts";
-import { parseCsv, parseCzNumber, toCsv } from "../lib/format.ts";
+import { LINES, LINE_BY_CODE } from "../schema/radky";
+import { UNIT_MULTIPLIER, type ExtractionRecord, type Unit } from "../schema/types";
+import { parseCsv, parseCzNumber, toCsv } from "../lib/format";
 
 export const GOLDEN_HEADER = ["kod", "oznaceni", "nazev", "jednotka", "bezne", "minule", "strana", "poznamka"];
 

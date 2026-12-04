@@ -3,9 +3,9 @@
  * roku N má souhlasit se sloupcem „běžné období“ v závěrce roku N−1.
  * Neshody jsou varování (mohou vzniknout i oprávněně přepracováním).
  */
-import { LINE_BY_CODE } from "../schema/radky.ts";
-import { UNIT_MULTIPLIER, type CheckIssue, type ExtractionRecord } from "../schema/types.ts";
-import { fmtInt } from "../lib/format.ts";
+import { LINE_BY_CODE } from "../schema/radky";
+import { UNIT_MULTIPLIER, type CheckIssue, type ExtractionRecord } from "../schema/types";
+import { fmtInt } from "../lib/format";
 
 export interface CrossYearIssue extends CheckIssue {
   year: number;

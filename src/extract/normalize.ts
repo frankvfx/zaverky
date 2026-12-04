@@ -1,5 +1,5 @@
-import { LINE_BY_CODE } from "../schema/radky.ts";
-import { UNIT_MULTIPLIER, type CheckIssue, type ExtractionOutput, type NormRow } from "../schema/types.ts";
+import { LINE_BY_CODE } from "../schema/radky";
+import { UNIT_MULTIPLIER, type CheckIssue, type ExtractionOutput, type NormRow } from "../schema/types";
 
 function toKc(v: number | null, mult: number): number | null {
   if (v === null || v === undefined) return null;

@@ -2,7 +2,7 @@
  * Syntetická, vnitřně konzistentní závěrka (tis. Kč, plný rozsah, druhové
  * členění). Čísla jsou vymyšlená, ale všechny účetní rovnice sedí.
  */
-import type { ExtractedRow, ExtractionOutput } from "../src/schema/types.ts";
+import type { ExtractedRow, ExtractionOutput } from "../src/schema/types";
 
 type R = [code: string, label: string, cur: number | null, prev: number | null, gross?: number, adj?: number];
 

@@ -5,12 +5,12 @@
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { parseGolden } from "../report/golden.ts";
-import { compare, summarize, type Comparison } from "../report/eval.ts";
-import { dirs, readRecord, recordPath } from "../lib/store.ts";
-import { fmtInt, fmtPct, renderTable } from "../lib/format.ts";
-import { LINE_BY_CODE } from "../schema/radky.ts";
-import { parseArgs } from "./args.ts";
+import { parseGolden } from "../report/golden";
+import { compare, summarize, type Comparison } from "../report/eval";
+import { dirs, readRecord, recordPath } from "../lib/store";
+import { fmtInt, fmtPct, renderTable } from "../lib/format";
+import { LINE_BY_CODE } from "../schema/radky";
+import { parseArgs } from "./args";
 
 const { flags } = parseArgs();
 const gdir = dirs.golden();

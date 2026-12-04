@@ -17,11 +17,11 @@ Aplikaci primárně používá sám uživatel. Komerční verze pro M&A poradce,
 
 | Fáze | Obsah | Stav |
 | --- | --- | --- |
-| 1 | Extrakce: PDF závěrky → strukturovaná data + automatická kontrola. CLI, bez UI. Zadání: `docs/01-extrakce.md` | **aktuální** |
-| 2 | Webová aplikace: vyhledání firmy (ARES), seznam listin, analýza, výkazy, ukazatele. Next.js + Ant Design + Supabase | později |
+| 1 | Extrakce: PDF závěrky → strukturovaná data + automatická kontrola. Zadání: `docs/01-extrakce.md` | hotovo (bez golden setu na reálných datech) |
+| 2 | Webová aplikace: vyhledání firmy (ARES), seznam listin, analýza, výkazy, ukazatele. Next.js + Ant Design + Supabase | **aktuální** (uživatel chce aplikaci s UI, ne CLI) |
 | 3 | Vyhledávač: obor / region / počet zaměstnanců z otevřených dat ČSÚ, pak hromadné doplnění financí přes Batch API | později |
 
-Plán dalších fází a hostingu: `docs/02-roadmap-a-hosting.md`. Na fázi 2 a 3 nesahej, dokud o to uživatel nepožádá.
+Plán dalších fází a hostingu: `docs/02-roadmap-a-hosting.md`. Na fázi 3 nesahej, dokud o to uživatel nepožádá.
 
 ## Technologie
 
@@ -65,4 +65,4 @@ Plán dalších fází a hostingu: `docs/02-roadmap-a-hosting.md`. Na fázi 2 a 
 
 ## Design (pro fázi 2)
 
-UI se staví podle design systému **minimal**: `docs/design/README.md`, téma `docs/design/franks-theme.ts`, tokeny `docs/design/tokens.css`. Stojí na Ant Design. Před jakoukoli prací na UI si přečti README celé, hlavně oddíl *Prompt pro AI* a *Co z Antu nepoužíváme*. Design system byl psaný pro fakturaci; pro výkazy platí jeho pravidla stejně (tabulka je hlavní komponenta, čísla vpravo, žádné dashboardy bez rozhodnutí).
+UI se staví podle design systému **minimal**: `docs/design/README.md`; komponenty jsou v `src/minimal/` (import z `@/minimal`), ESLint pravidla hlídají zakázané komponenty (`npm run lint`). Stojí na Ant Design. Před jakoukoli prací na UI si přečti README celé, hlavně oddíl *Prompt pro AI* a *Co z Antu nepoužíváme*. Design system byl psaný pro fakturaci; pro výkazy platí jeho pravidla stejně (tabulka je hlavní komponenta, čísla vpravo, žádné dashboardy bez rozhodnutí).

@@ -1,0 +1,10 @@
+/* Jen rozložení aplikace; barvy, písmo a rozměry nastavuje téma minimal. */
+html, body { margin: 0; }
+.app-header { display: flex; align-items: center; gap: 24px; padding: 0 16px; height: 48px; line-height: 48px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.app-brand { font-weight: 600; color: var(--ink); }
+.app-menu { flex: 1; border-bottom: none; background: transparent; line-height: 46px; }
+.app-content { max-width: 1280px; width: 100%; margin: 0 auto; }
+.app-login { max-width: 360px; margin: 96px auto 0; }
+.app-pdf-link { color: inherit; }
+.app-pdf-link:hover { color: var(--action); text-decoration: underline; }
+.app-strong { font-weight: 600; }

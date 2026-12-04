@@ -3,9 +3,9 @@
  * Tichá chyba = špatné / chybějící / přebývající číslo v záznamu, který
  * automatické kontroly pustily (stav ok nebo ok_po_opakovani).
  */
-import { LINE_BY_CODE } from "../schema/radky.ts";
-import type { ExtractionRecord } from "../schema/types.ts";
-import type { GoldenRow } from "./golden.ts";
+import { LINE_BY_CODE } from "../schema/radky";
+import type { ExtractionRecord } from "../schema/types";
+import type { GoldenRow } from "./golden";
 
 export type Outcome = "shoda" | "chybne" | "chybi" | "navic";
 

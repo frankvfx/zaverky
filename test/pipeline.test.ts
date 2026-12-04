@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { sampleOutput, setRow } from "./fixtures.ts";
-import { extractFile } from "../src/extract/pipeline.ts";
-import type { ClaudeCallResult } from "../src/extract/claude.ts";
-import type { ExtractionOutput } from "../src/schema/types.ts";
-import { crossYearChecks } from "../src/validate/crossyear.ts";
-import { buildCompanyTable } from "../src/report/table.ts";
-import { goldenTemplate, parseGolden } from "../src/report/golden.ts";
-import { compare, summarize } from "../src/report/eval.ts";
-import { LINE_BY_CODE } from "../src/schema/radky.ts";
+import { sampleOutput, setRow } from "./fixtures";
+import { extractFile } from "../src/extract/file";
+import type { ClaudeCallResult } from "../src/extract/claude";
+import type { ExtractionOutput } from "../src/schema/types";
+import { crossYearChecks } from "../src/validate/crossyear";
+import { buildCompanyTable } from "../src/report/table";
+import { goldenTemplate, parseGolden } from "../src/report/golden";
+import { compare, summarize } from "../src/report/eval";
+import { LINE_BY_CODE } from "../src/schema/radky";
 
 function fakeCall(outputs: (ExtractionOutput | null)[]) {
   const calls: { model: string; userText: string }[] = [];

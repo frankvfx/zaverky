@@ -4,11 +4,11 @@
  * kontrolu mezi roky. S --uloz zapíše nové výsledky kontrol do záznamů
  * (stav se přepočítá jen mezi ok/k_revizi, model se znovu nevolá).
  */
-import { normalize } from "../extract/normalize.ts";
-import { runChecks, hasErrors } from "../validate/checks.ts";
-import { crossYearChecks } from "../validate/crossyear.ts";
-import { listIcos, loadRecordsForIco, recordPath, writeJsonAtomic } from "../lib/store.ts";
-import { parseArgs } from "./args.ts";
+import { normalize } from "../extract/normalize";
+import { runChecks, hasErrors } from "../validate/checks";
+import { crossYearChecks } from "../validate/crossyear";
+import { listIcos, loadRecordsForIco, recordPath, writeJsonAtomic } from "../lib/store";
+import { parseArgs } from "./args";
 
 const { positional, flags } = parseArgs();
 const icos = positional.length ? positional : listIcos();

@@ -4,10 +4,10 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildCompanyTable } from "../report/table.ts";
-import { dirs, loadRecordsForIco } from "../lib/store.ts";
-import { crossYearChecks } from "../validate/crossyear.ts";
-import { parseArgs, die } from "./args.ts";
+import { buildCompanyTable } from "../report/table";
+import { dirs, loadRecordsForIco } from "../lib/store";
+import { crossYearChecks } from "../validate/crossyear";
+import { parseArgs, die } from "./args";
 
 const { positional, flags } = parseArgs();
 const ico = positional[0];

@@ -1,11 +1,12 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-import { LINES, LINE_BY_CODE } from "../schema/radky.ts";
-import type { CheckIssue } from "../schema/types.ts";
-import { fmtInt } from "../lib/format.ts";
+import { join } from "node:path";
+import { LINES, LINE_BY_CODE } from "../schema/radky";
+import type { CheckIssue } from "../schema/types";
+import { fmtInt } from "../lib/format";
 
-const PROMPT_DIR = join(dirname(fileURLToPath(import.meta.url)), "prompts");
+// Relativně k pracovnímu adresáři (kořen repa) – funguje v CLI i na Vercelu
+// (next.config.ts přidává prompty do balíčku funkce přes outputFileTracingIncludes).
+const PROMPT_DIR = join(process.cwd(), "src", "extract", "prompts");
 
 export function latestPromptVersion(): string {
   const versions = readdirSync(PROMPT_DIR)

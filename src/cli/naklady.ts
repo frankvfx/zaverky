@@ -2,9 +2,9 @@
  * npm run naklady [-- --zdroj data/extrakce-opus]
  * Průměrná cena a tokeny na jednu závěrku podle modelu (z uložených extrakcí).
  */
-import { loadAllRecords } from "../lib/store.ts";
-import { fmtInt, fmtUsd, renderTable } from "../lib/format.ts";
-import { parseArgs } from "./args.ts";
+import { loadAllRecords } from "../lib/store";
+import { fmtInt, fmtUsd, renderTable } from "../lib/format";
+import { parseArgs } from "./args";
 
 const { flags } = parseArgs(undefined, ["zdroj"]);
 

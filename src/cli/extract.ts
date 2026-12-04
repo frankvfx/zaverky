@@ -3,11 +3,11 @@
  * Bez argumentu zpracuje celou složku data/vzorky/.
  */
 import { existsSync, statSync } from "node:fs";
-import { extractFile } from "../extract/pipeline.ts";
-import { dirs, listPdfs, loadEnv, parseSampleName } from "../lib/store.ts";
-import { fmtUsd, fmtInt } from "../lib/format.ts";
-import { parseArgs, die } from "./args.ts";
-import { MODELS } from "../lib/cost.ts";
+import { extractFile } from "../extract/file";
+import { dirs, listPdfs, loadEnv, parseSampleName } from "../lib/store";
+import { fmtUsd, fmtInt } from "../lib/format";
+import { parseArgs, die } from "./args";
+import { MODELS } from "../lib/cost";
 
 loadEnv();
 const { positional, flags } = parseArgs(undefined, ["model", "vystup"]);

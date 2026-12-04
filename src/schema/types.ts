@@ -1,5 +1,5 @@
-import type { Statement } from "./radky.ts";
-import type { UsageRecord } from "../lib/cost.ts";
+import type { Statement } from "./radky";
+import type { UsageRecord } from "../lib/cost";
 
 export type Unit = "Kc" | "tis_Kc" | "mil_Kc";
 export const UNIT_MULTIPLIER: Record<Unit, number> = { Kc: 1, tis_Kc: 1_000, mil_Kc: 1_000_000 };

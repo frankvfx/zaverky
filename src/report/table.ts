@@ -1,8 +1,8 @@
-import { LINES, type Statement } from "../schema/radky.ts";
-import type { ExtractionRecord } from "../schema/types.ts";
-import { fmtInt, fmtPct, fmtRatio, renderTable, toCsv } from "../lib/format.ts";
-import { buildYears } from "./years.ts";
-import { INDICATORS, computeIndicators } from "./indicators.ts";
+import { LINES, type Statement } from "../schema/radky";
+import type { ExtractionRecord } from "../schema/types";
+import { fmtInt, fmtPct, fmtRatio, renderTable, toCsv } from "../lib/format";
+import { buildYears } from "./years";
+import { INDICATORS, computeIndicators } from "./indicators";
 
 const SECTION: Record<Statement, string> = {
   aktiva: "ROZVAHA – AKTIVA (netto)",

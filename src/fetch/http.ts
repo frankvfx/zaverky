@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { dirs, TOOL_VERSION } from "../lib/store.ts";
+import { dirs, TOOL_VERSION } from "../lib/store";
 
 const MIN_INTERVAL_MS = 1000;
 let last = 0;
