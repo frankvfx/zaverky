@@ -1,9 +1,9 @@
 "use client";
-// Obrazovka DETAIL FIRMY: údaje z ARES → nahrání závěrky → tabulka listin.
-// Primární akce: Analyzovat.
+// Obrazovka DETAIL FIRMY: údaje z ARES → stažení ze Sbírky listin (nebo ruční
+// nahrání) → tabulka listin. Primární akce: Analyzovat. Stažené PDF se analyzují samy.
 import { useCallback, useEffect, useRef, useState, type Key } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Alert, App, Button, Descriptions, Form, Input, Upload } from "antd";
 import type { TableColumnType, UploadFile } from "antd";
 import {
@@ -15,6 +15,9 @@ import { formatUsd } from "@/ui/numbers";
 import type { CompanyInfo, DocItem } from "@/ui/types";
 
 const PENDING: ExtractionStatus[] = ["ceka", "bezi"];
+
+interface SbirkaYear { year: number; details: string[]; already: boolean }
+interface YearImport { year: number; kind: "xml" | "pdf" | "preskoceno"; status: ExtractionStatus | null; file_name: string | null; note: string | null }
 const MAX_BYTES = 30 * 1024 * 1024;
 
 async function sha256Hex(buf: ArrayBuffer): Promise<string> {
@@ -37,6 +40,12 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
   const [uploading, setUploading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [form] = Form.useForm<{ year: string }>();
+  const searchParams = useSearchParams();
+  const [fetching, setFetching] = useState(false);
+  const [progress, setProgress] = useState<string | null>(null);
+  const [notes, setNotes] = useState<string[]>([]);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const autoStarted = useRef(false);
   const running = useRef(false);
   const docsRef = useRef(docs);
   docsRef.current = docs;
@@ -89,6 +98,60 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
   useEffect(() => {
     if (docs.some((d) => d.extraction && PENDING.includes(d.extraction.status))) void runQueue();
   }, [docs, runQueue]);
+
+  // Stažení ze Sbírky listin: seznam let, pak rok po roku (každý rok = jeden požadavek).
+  const downloadSbirka = useCallback(async () => {
+    setFetching(true);
+    setFetchError(null);
+    setNotes([]);
+    setProgress("Načítám seznam listin ze Sbírky listin…");
+    const found: string[] = [];
+    let xml = 0;
+    let pdf = 0;
+    try {
+      const { years } = await api<{ years: SbirkaYear[] }>(`/api/firmy/${company.ico}/sbirka`);
+      const todo = years.filter((y) => !y.already);
+      if (!years.length) {
+        setFetchError("Ve Sbírce listin nejsou žádné účetní závěrky ani výroční zprávy této firmy.");
+        return;
+      }
+      if (!todo.length) {
+        message.info("Všechny roky ze Sbírky listin už v aplikaci jsou.");
+        return;
+      }
+      for (const [i, y] of todo.entries()) {
+        setProgress(`Stahuji závěrku ${y.year} (${i + 1} z ${todo.length})…`);
+        try {
+          const { result } = await api<{ result: YearImport }>(`/api/firmy/${company.ico}/sbirka/rok`, {
+            method: "POST",
+            body: JSON.stringify({ year: y.year, details: y.details }),
+          });
+          if (result.kind === "xml") xml++;
+          if (result.kind === "pdf") pdf++;
+          if (result.note) found.push(`${y.year}: ${result.note}`);
+          if (result.kind !== "preskoceno") router.refresh(); // nové PDF hned začne analyzovat fronta
+        } catch (e) {
+          found.push(`${y.year}: stažení selhalo (${(e as Error).message})`);
+        }
+        setNotes([...found]);
+      }
+      message.success(`Staženo ze Sbírky listin: ${xml + pdf} závěrek. Z datových souborů ${xml}, k analýze PDF ${pdf}.`);
+    } catch (e) {
+      setFetchError((e as Error).message);
+    } finally {
+      setFetching(false);
+      setProgress(null);
+      router.refresh();
+    }
+  }, [company.ico, message, router]);
+
+  // Po potvrzení firmy ve vyhledávání (?stahnout=1) stahujeme rovnou.
+  useEffect(() => {
+    if (autoStarted.current || loadError || searchParams.get("stahnout") !== "1") return;
+    autoStarted.current = true;
+    router.replace(`/firmy/${company.ico}`);
+    void downloadSbirka();
+  }, [company.ico, downloadSbirka, loadError, router, searchParams]);
 
   async function upload(v: { year: string }) {
     setUploadError(null);
@@ -191,7 +254,7 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
       key: "status",
       title: "Stav analýzy",
       width: 240,
-      render: (_: unknown, r) => <StatusText status={extractionStatus(r.extraction?.status, r.extraction?.errors, r.extraction?.attempts)} />,
+      render: (_: unknown, r) => <StatusText status={extractionStatus(r.extraction?.status, r.extraction?.errors, r.extraction?.attempts, r.extraction?.fromData)} />,
     },
     {
       key: "cost",
@@ -235,7 +298,23 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
         />
       </Section>
 
-      <Section title="Nahrát závěrku">
+      <Section title="Sbírka listin">
+        {fetchError && <Alert type="error" showIcon closable {...alertTitle(fetchError)} />}
+        <Actions>
+          <Button onClick={downloadSbirka} loading={fetching}>Stáhnout závěrky ze Sbírky listin</Button>
+          <span className="mn-caption">
+            {progress ??
+              "Stáhne všechny roky, které v aplikaci ještě nejsou. Roky s datovým souborem jsou hotové hned, PDF se pošlou k analýze automaticky (obvykle 0,10–0,50 USD za rok)."}
+          </span>
+        </Actions>
+        {notes.length > 0 && (
+          <ul className="mn-caption">
+            {notes.map((n) => <li key={n}>{n}</li>)}
+          </ul>
+        )}
+      </Section>
+
+      <Section title="Nahrát závěrku ručně">
         {uploadError && <Alert type="error" showIcon {...alertTitle(uploadError)} />}
         <Form form={form} layout="vertical" onFinish={upload} requiredMark={false} initialValues={{ year: String(new Date().getFullYear() - 1) }}>
           <Fields>
@@ -296,7 +375,7 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
           dataSource={docs}
           columns={columns}
           rowSelection={{ selectedRowKeys: selected, onChange: setSelected }}
-          emptyText="Zatím žádné závěrky. Stáhněte PDF ze Sbírky listin a nahrajte ho výše."
+          emptyText="Zatím žádné závěrky. Stáhněte je ze Sbírky listin tlačítkem výše."
         />
       </Section>
     </Page>

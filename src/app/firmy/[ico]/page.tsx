@@ -37,6 +37,7 @@ export default async function Company({ params }: { params: Promise<{ ico: strin
               attempts: e.attempts?.length ?? 0,
               cost_usd: Number(e.cost_usd),
               error: e.error,
+              fromData: !!e.record && (e.attempts?.length ?? 0) === 0,
             }
           : null,
       };

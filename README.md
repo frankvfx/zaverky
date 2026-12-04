@@ -1,6 +1,6 @@
 # Závěrky
 
-Webová aplikace na analýzu účetních závěrek českých firem. Firmu najdete v ARES, nahrajete PDF závěrky ze Sbírky listin a aplikace přes Claude API vytěží rozvahu a výsledovku. Pak výkazy zkontroluje účetními rovnicemi a ukáže je po letech i s ukazateli. Ke každému číslu je odkaz na stranu zdrojového PDF.
+Webová aplikace na analýzu účetních závěrek českých firem. Firmu najdete v ARES podle názvu nebo IČO, potvrdíte ji a aplikace sama stáhne závěrky ze Sbírky listin. Z datových souborů (XML) převezme čísla přímo, z PDF je vytěží přes Claude API. Pak výkazy zkontroluje účetními rovnicemi a ukáže je po letech i s ukazateli. Ke každému číslu je odkaz na stranu zdrojového PDF.
 
 Pravidla projektu: [`CLAUDE.md`](CLAUDE.md). Zadání: [`docs/01-extrakce.md`](docs/01-extrakce.md) a [`docs/02-roadmap-a-hosting.md`](docs/02-roadmap-a-hosting.md).
 
@@ -8,10 +8,17 @@ Pravidla projektu: [`CLAUDE.md`](CLAUDE.md). Zadání: [`docs/01-extrakce.md`](d
 
 | Obrazovka | Co na ní uděláte |
 | --- | --- |
-| **Firmy** (`/`) | Hledáte v ARES podle názvu nebo IČO. Bez hledání vidíte firmy, se kterými už pracujete. |
-| **Detail firmy** (`/firmy/<IČO>`) | Najdete tu údaje z ARES a nahrajete PDF závěrky (rok + soubor). Primární akce je **Analyzovat**. |
+| **Firmy** (`/`) | Hledáte v ARES podle názvu nebo IČO. Kliknutím na firmu ji potvrdíte; nová firma se po otevření sama stáhne ze Sbírky listin. Bez hledání vidíte firmy, se kterými už pracujete. |
+| **Detail firmy** (`/firmy/<IČO>`) | Údaje z ARES, tlačítko **Stáhnout závěrky ze Sbírky listin** (stáhne roky, které chybí) a ruční nahrání PDF. Stažená PDF se analyzují automaticky. |
 | **Výkazy** (`/firmy/<IČO>/vykazy`) | Aktiva, pasiva, výsledovka a ukazatele jako řádky × roky, s meziroční změnou. Volíte tis. Kč nebo Kč. Číslo je odkaz na stranu v PDF. |
 | **K revizi** (`/revize`) | Čísla, která neprošla kontrolami ani po opakování. U každého je odkaz na PDF na příslušné straně. |
+
+## Stažení ze Sbírky listin
+
+1. Server načte seznam účetních závěrek a výročních zpráv firmy na or.justice.cz. Šetrně: nejvýš 1 požadavek za sekundu, vlastní User-Agent s kontaktem, při 429/5xx exponenciální čekání.
+2. Každý rok je samostatný požadavek (`maxDuration` 300 s). Když má rok datový soubor `UZ-….xml`, čísla se převezmou z něj, bez Clauda, a zkontrolují stejnými kontrolami jako výstup Clauda. Uloží se i PDF se stejným jménem kvůli odkazům na zdroj.
+3. Bez datového souboru se PDF s výkazy (rozvaha, výkaz zisku a ztráty, výroční zpráva) spojí do jednoho souboru (`pdf-lib`) a jdou do analýzy. Přílohu a přehledy o peněžních tocích a vlastním kapitálu vynecháváme.
+4. Roky, které už v aplikaci jsou, se přeskočí.
 
 ## Jak analýza funguje
 
