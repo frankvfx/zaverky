@@ -25,15 +25,6 @@ interface AresResult {
   sidlo: string | null;
 }
 
-const nameColumn: TableColumnType<Row> = {
-  key: "name",
-  title: "Název",
-  dataIndex: "name",
-  ellipsis: true,
-  sorter: (a, b) => a.name.localeCompare(b.name, "cs"),
-  render: (v: string, r) => <Link href={`/firmy/${r.ico}`}>{v}</Link>,
-};
-
 export function CompaniesPage({ companies, loadError }: { companies: Row[]; loadError: string | null }) {
   const router = useRouter();
   const [results, setResults] = useState<Row[] | null>(null);
@@ -62,9 +53,18 @@ export function CompaniesPage({ companies, loadError }: { companies: Row[]; load
 
   const showing = results ?? companies;
   const saved = new Map(companies.map((c) => [c.ico, c]));
+  // Výběr firmy z výsledků ARES je potvrzení: firma bez závěrek se po otevření sama stáhne ze Sbírky listin.
+  const href = (r: Row) => (results && !saved.get(r.ico)?.documents ? `/firmy/${r.ico}?stahnout=1` : `/firmy/${r.ico}`);
   const columns: TableColumnType<Row>[] = [
-    nameColumn,
-    docNumberColumn<Row>("IČO", "ico", { href: (r) => `/firmy/${r.ico}`, Link }),
+    {
+      key: "name",
+      title: "Název",
+      dataIndex: "name",
+      ellipsis: true,
+      sorter: (a, b) => a.name.localeCompare(b.name, "cs"),
+      render: (v: string, r) => <Link href={href(r)}>{v}</Link>,
+    },
+    docNumberColumn<Row>("IČO", "ico", { href, Link }),
     textColumn<Row>("Sídlo", "address"),
     textColumn<Row>("Právní forma", "legal_form", { width: 220 }),
     {
@@ -86,6 +86,11 @@ export function CompaniesPage({ companies, loadError }: { companies: Row[]; load
         {results && <Button type="link" onClick={() => search({})}>Zpět na uložené firmy</Button>}
       </FilterBar>
 
+      {results && results.length > 0 && (
+        <p className="mn-caption">
+          Klikněte na firmu, kterou hledáte. Pokud v aplikaci ještě není, její závěrky se stáhnou ze Sbírky listin a rovnou analyzují.
+        </p>
+      )}
       {loadError && !results ? (
         <LoadError what="Uložené firmy se nepodařilo načíst." detail={loadError} onRetry={() => router.refresh()} />
       ) : searchError ? (

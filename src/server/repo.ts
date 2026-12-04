@@ -206,3 +206,20 @@ export async function extractionsForReview(): Promise<(ExtractionRow & { company
     .filter((r) => newest.has(r.id))
     .map(({ documents, ...r }) => ({ ...r, company: documents.companies.name, storage_path: documents.storage_path }));
 }
+
+/** Hotová analýza bez volání Clauda (např. z datového souboru XML). */
+export async function insertFinishedExtraction(doc: DocumentRow, status: ExtractionStatus, record: ExtractionRecord): Promise<ExtractionRow> {
+  return check(
+    await db()
+      .from("extractions")
+      .insert({ document_id: doc.id, ico: doc.ico, year: doc.year, status, record, attempts: [], cost_usd: 0 })
+      .select()
+      .single(),
+    "Uložení analýzy",
+  ) as ExtractionRow;
+}
+
+export async function uploadFile(path: string, body: Buffer, contentType: string): Promise<void> {
+  const res = await db().storage.from(BUCKET).upload(path, body, { contentType, upsert: true });
+  if (res.error) throw new Error(`Uložení souboru: ${res.error.message}`);
+}

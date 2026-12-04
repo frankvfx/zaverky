@@ -14,6 +14,8 @@ export interface DocItem {
     attempts: number;
     cost_usd: number;
     error: string | null;
+    /** Čísla z datového souboru (XML), bez volání Clauda. */
+    fromData?: boolean;
   } | null;
 }
 
