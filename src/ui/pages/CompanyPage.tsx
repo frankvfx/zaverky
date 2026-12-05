@@ -50,7 +50,17 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
   const docsRef = useRef(docs);
   docsRef.current = docs;
 
-  useEffect(() => setDocs(documents), [documents]);
+  // Analýzy, které klient už viděl dokončené. Obnovení stránky (router.refresh) může
+  // přinést starší stav ze serveru; ten nesmí hotovou analýzu vrátit do fronty.
+  const finished = useRef(new Map<string, NonNullable<DocItem["extraction"]>>());
+  useEffect(() => {
+    setDocs(
+      documents.map((d) => {
+        const known = d.extraction && finished.current.get(d.extraction.id);
+        return known && PENDING.includes(d.extraction!.status) ? { ...d, extraction: known } : d;
+      }),
+    );
+  }, [documents]);
 
   // Postupně spouští kroky čekajících analýz (každý pokus = jeden požadavek na server).
   const runQueue = useCallback(async () => {
@@ -65,29 +75,32 @@ export function CompanyPage({ company, documents, loadError }: { company: Compan
           r = await api(`/api/extrakce/${next.extraction.id}/krok`, { method: "POST" });
         } catch (e) {
           setActionError(`Analýza ${next.year} (${next.file_name}) selhala: ${(e as Error).message}`);
-          setDocs((ds) => ds.map((d) => (d.id === next.id && d.extraction ? { ...d, extraction: { ...d.extraction, status: "selhalo", error: (e as Error).message } } : d)));
+          const fail = (ds: DocItem[]) =>
+            ds.map((d) => (d.id === next.id && d.extraction ? { ...d, extraction: { ...d.extraction, status: "selhalo" as const, error: (e as Error).message } } : d));
+          docsRef.current = fail(docsRef.current);
+          setDocs(fail);
           continue;
         }
         const x = r.extraction;
-        setDocs((ds) =>
-          ds.map((d) =>
-            d.id === next.id
-              ? {
-                  ...d,
-                  extraction: {
-                    id: x.id,
-                    status: x.status,
-                    attempts: x.attempts.length,
-                    cost_usd: Number(x.cost_usd),
-                    error: x.error,
-                    errors: (x.record?.issues ?? []).filter((i) => i.severity === "chyba").length,
-                  },
-                }
-              : d,
-          ),
-        );
+        const updated: NonNullable<DocItem["extraction"]> = {
+          ...next.extraction,
+          id: x.id,
+          status: x.status,
+          attempts: x.attempts.length,
+          cost_usd: Number(x.cost_usd),
+          error: x.error,
+          errors: (x.record?.issues ?? []).filter((i) => i.severity === "chyba").length,
+        };
+        const apply = (ds: DocItem[]) => ds.map((d) => (d.id === next.id ? { ...d, extraction: updated } : d));
+        // Ref hned, ne až po vykreslení: jinak by další kolo smyčky vzalo stejnou analýzu znovu.
+        docsRef.current = apply(docsRef.current);
+        setDocs(apply);
         if (x.status === "bezi") await new Promise((res) => setTimeout(res, 5000)); // běží v jiném požadavku
-        if (!PENDING.includes(x.status)) message.success(`Analýza závěrky ${next.year} dokončena: ${extractionStatus(x.status).text}.`);
+        if (!PENDING.includes(x.status)) {
+          const announced = finished.current.has(x.id);
+          finished.current.set(x.id, updated);
+          if (!announced) message.success(`Analýza závěrky ${next.year} dokončena: ${extractionStatus(x.status).text}.`);
+        }
       }
     } finally {
       running.current = false;
