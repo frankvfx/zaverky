@@ -32,13 +32,13 @@ U každé analýzy se ukládají tokeny a cena v USD (sloupec *Cena analýzy*).
 
 ## Nasazení (Vercel + Supabase)
 
-1. **Supabase:** založte projekt. V *SQL Editor* spusťte [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql). Vytvoří tabulky a soukromý bucket `zaverky`.
+1. **Supabase:** založte projekt. V *SQL Editor* spusťte postupně [`0001_init.sql`](supabase/migrations/0001_init.sql) (tabulky a soukromý bucket `zaverky`) a [`0002_grants.sql`](supabase/migrations/0002_grants.sql) (práva pro serverový klíč).
 2. **Vercel:** *Add New → Project → Import* repozitáře `zaverky`. Framework se rozpozná sám (Next.js).
 3. Ve Vercelu nastavte proměnné prostředí podle [`.env.example`](.env.example):
    - `ANTHROPIC_API_KEY`
    - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API)
    - `APP_PASSWORD`: heslo pro přihlášení do aplikace
-   - `ZAVERKY_CONTACT`: e-mail do User-Agentu pro ARES
+   - `ZAVERKY_CONTACT` (nepovinné): kontakt do User-Agentu pro ARES a justice.cz. Posílá se provozovatelům, proto ne osobní e-mail; může zůstat prázdné.
 4. Spusťte **Redeploy**. Doménu u Českého hostingu napojíte záznamem `CNAME` na Vercel (viz roadmapa).
 
 ## Vývoj
