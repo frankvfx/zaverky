@@ -1,6 +1,6 @@
 /**
  * Šetrný HTTP klient pro ARES a justice.cz (pravidla z CLAUDE.md):
- * nejvýš 1 požadavek za sekundu, vlastní User-Agent s kontaktem, cache na
+ * nejvýš 1 požadavek za sekundu, vlastní User-Agent (kontakt nepovinný), cache na
  * disku, při 429/5xx exponenciální čekání.
  */
 import { createHash } from "node:crypto";
@@ -12,9 +12,9 @@ const MIN_INTERVAL_MS = 1000;
 let last = 0;
 
 function userAgent(): string {
-  const contact = process.env.ZAVERKY_CONTACT;
-  if (!contact) throw new Error("Doplňte ZAVERKY_CONTACT (e-mail) do .env.local – posílá se v User-Agentu na ARES a justice.cz.");
-  return `zaverky/${TOOL_VERSION} (analyza ucetnich zaverek; kontakt: ${contact})`;
+  // Kontakt je nepovinný: osobní e-mail se nikam neposílá, pokud ho uživatel výslovně nenastaví.
+  const contact = process.env.ZAVERKY_CONTACT?.trim();
+  return `zaverky/${TOOL_VERSION} (analyza ucetnich zaverek; 1 req/s${contact ? `; kontakt: ${contact}` : ""})`;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

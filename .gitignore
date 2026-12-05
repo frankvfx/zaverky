@@ -5,3 +5,6 @@ data/
 *.log
 .next/
 *.tsbuildinfo
+
+# security audit output
+.security-audit/

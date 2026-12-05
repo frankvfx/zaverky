@@ -11,7 +11,7 @@ export const env = {
   // Nový formát klíče (sb_secret_…) i starý service_role JWT; supabase-js umí oba.
   supabaseKey: () => process.env.SUPABASE_SECRET_KEY || need("SUPABASE_SERVICE_ROLE_KEY"),
   appPassword: () => need("APP_PASSWORD"),
-  contact: () => process.env.ZAVERKY_CONTACT ?? "",
+  contact: () => process.env.ZAVERKY_CONTACT?.trim() ?? "",
 };
 
 export const BUCKET = "zaverky";
